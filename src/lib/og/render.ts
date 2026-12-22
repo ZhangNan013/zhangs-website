@@ -5,17 +5,17 @@ import { getOgFonts } from './fonts'
 import { OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH } from './paths'
 
 const PALETTE = {
-  canvas: '#faf8f5',
-  surface: '#ffffff',
-  soft: '#f1ece7',
-  ink: '#3e332e',
-  muted: '#736259',
-  line: '#e4dad2',
-  control: '#937d6e',
-  accent: '#865840',
-  accentSoft: '#f2e6dc',
-  mint: '#e7f0e5',
-  peach: '#fbe7dc',
+  canvas: '#1e1e1e',
+  surface: '#252526',
+  soft: '#2d2d30',
+  ink: '#d4d4d4',
+  muted: '#a0a0a0',
+  line: '#3c3c3c',
+  control: '#6e6e6e',
+  accent: '#3794ff',
+  accentSoft: '#264f78',
+  mint: '#1e3a34',
+  peach: '#3b2d26',
 } as const
 
 const SITE_DOMAIN = 'PERSONAL WEBSITE'
