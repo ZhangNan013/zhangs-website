@@ -1,0 +1,23 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+type Props = HTMLAttributes<'a'>
+
+const { href, class: className, ...props } = Astro.props
+
+const { pathname } = Astro.url
+const path = pathname.replace(/\/$/, '') || '/'
+const isActive = href === path || (href !== '/' && typeof href === 'string' && path.startsWith(`${href}/`))
+---
+
+<a
+  href={href}
+  class:list={[
+    'inline-flex min-h-11 items-center justify-center rounded-tag px-4 text-sm text-muted no-underline transition-colors duration-180 ease-gentle hover:bg-soft hover:text-accent aria-[current=page]:bg-accent-soft aria-[current=page]:font-semibold aria-[current=page]:text-accent',
+    className,
+  ]}
+  aria-current={isActive ? 'page' : undefined}
+  {...props}
+>
+  <slot />
+</a>

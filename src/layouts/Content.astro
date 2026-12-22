@@ -1,0 +1,89 @@
+---
+import Header from '../components/Header.astro'
+import Footer from '../components/Footer.astro'
+import FormattedDate from '../components/FormattedDate.astro'
+import BaseLayout from './BaseLayout.astro'
+
+import TopToc from '@/components/toc/TopToc.astro'
+import { SITE_TITLE } from '@/consts'
+import type { MarkdownHeading } from 'astro'
+import IconCalendarToday from '~icons/material-symbols/calendar-today'
+import IconHistory from '~icons/material-symbols/history'
+import IconTimer from '~icons/material-symbols/timer'
+
+type Props = {
+  slug: string
+  title: string
+  description: string
+  pubDate: string
+  updatedDate: string
+  headings: MarkdownHeading[]
+  minutesRead: string
+  image: ImageMetadata
+}
+
+const { slug, title, description, pubDate, updatedDate, headings, minutesRead, image } = Astro.props
+const metadataItemClass = 'inline-flex items-center gap-1.5 [&_svg]:size-4 [&_svg]:shrink-0'
+---
+
+<BaseLayout title={`${title} | ${SITE_TITLE}`} description={description} {image} pubDate={pubDate}>
+  <Header slot="header" />
+  <main id="main-content" slot="body" class="page-shell pt-16 pb-20 max-sm:pt-6 max-sm:pb-12" data-pagefind-body>
+    <article id="article-content" class="mx-auto w-full max-w-180 min-w-0" aria-labelledby="article-title">
+      <header class="mb-10 max-sm:mb-6">
+        <h1
+          id="article-title"
+          class="mt-4 mb-6 font-bold tracking-tight wrap-anywhere text-4xl/tight sm:text-5xl max-sm:mt-0 max-sm:mb-5 max-sm:text-3xl/snug"
+          transition:name={`title-${slug}`}
+          data-pagefind-meta="title"
+        >
+          {title}
+        </h1>
+        <div
+          id="article-metadata"
+          class="flex flex-wrap gap-x-6 gap-y-2 text-sm/relaxed text-muted max-sm:gap-x-4 max-sm:text-xs"
+        >
+          <div id="pub-date" transition:name={`pub-date-${slug}`} class={metadataItemClass} title="最初发布日期">
+            <IconCalendarToday aria-hidden="true" />
+            <span class="sr-only">发布于 </span>
+            <FormattedDate date={pubDate} />
+          </div>
+          <div
+            id="updated-date"
+            transition:name={`updated-date-${slug}`}
+            class={metadataItemClass}
+            title="上次更新日期"
+          >
+            <IconHistory aria-hidden="true" />
+            <span class="sr-only">更新于 </span>
+            <FormattedDate date={updatedDate} />
+          </div>
+          <div
+            id="minutes-read"
+            transition:name={`minutes-read-${slug}`}
+            class={metadataItemClass}
+            title="预计阅读时间"
+          >
+            <IconTimer aria-hidden="true" />
+            {minutesRead}
+          </div>
+        </div>
+      </header>
+      <div id="article-body">
+        {headings.length !== 0 && <TopToc id="table-of-contents" headings={headings} />}
+        <div id="article-main" class="prose article-prose">
+          <slot />
+        </div>
+      </div>
+      <footer class="mt-12 border-t border-line pt-7" aria-labelledby="copyright-notice">
+        <h2 id="copyright-notice" class="mb-4 font-semibold text-xl/snug">
+          版权声明
+        </h2>
+        <p id="copyright-text" class="text-sm/relaxed text-muted">
+          本页面内容版权归作者所有，未经许可请勿转载。
+        </p>
+      </footer>
+    </article>
+  </main>
+  <Footer slot="footer" />
+</BaseLayout>

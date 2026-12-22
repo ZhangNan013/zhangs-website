@@ -1,0 +1,74 @@
+---
+import { type CollectionEntry, getCollection } from 'astro:content'
+import Footer from '@/components/Footer.astro'
+import Header from '@/components/Header.astro'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { sortPostByPubDateDesc } from '@/lib/util/sorts'
+import PostCard from '@/components/PostCard.astro'
+import GridListSwitcher from '@/components/GridListSwitcher.svelte'
+import { ogCategoryId } from '@/lib/og/paths'
+import ogImages from 'virtual:og-images'
+
+export const prerender = true
+
+export async function getStaticPaths() {
+  const categories = await getCollection('category')
+  const posts = await getCollection('post')
+  return categories.map((category) => {
+    return {
+      params: { category: category.id },
+      props: {
+        category,
+        posts: posts.filter((post) => post.data.category.id === category.id).sort(sortPostByPubDateDesc),
+      },
+    }
+  })
+}
+type Props = {
+  category: CollectionEntry<'category'>
+  posts: CollectionEntry<'post'>[]
+}
+
+const { category, posts } = Astro.props
+---
+
+<BaseLayout title={category.data.name} description={category.data.description} image={ogImages[ogCategoryId(category.id)]}>
+  <Header slot="header" />
+  <main id="main-content" class="page-shell pt-8 pb-16 max-sm:pt-4 max-sm:pb-10" slot="body" data-pagefind-body>
+    <a class="link mb-6 inline-flex min-h-11 items-center gap-2 text-sm max-sm:mb-3" href="/blog">
+      <span aria-hidden="true">←</span> 全部分类
+    </a>
+    <header class="mb-8 flex items-end justify-between gap-6 max-sm:mb-4 max-sm:flex-col max-sm:items-start max-sm:gap-0">
+      <div>
+        <h1
+          class="my-3 font-semibold tracking-tight text-3xl/snug sm:text-4xl max-sm:my-0"
+          transition:name={`category-name-${category.id}`}
+          data-pagefind-meta="title"
+        >
+          {category.data.name}
+        </h1>
+      </div>
+      <div class="flex shrink-0 flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
+        <span>{posts.length} 篇文章</span>
+        <a class="link inline-flex min-h-11 items-center gap-2" href={`/blog/${category.id}/rss.xml`} aria-label={`订阅${category.data.name} RSS`}>
+          RSS 订阅 <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </header>
+    {posts.length === 0 ? (
+      <div class="panel grid justify-items-start gap-5 text-muted">
+        <p>该分类暂无文章</p>
+        <a class="button button-primary" href="/blog">回到分类页 <span aria-hidden="true">→</span></a>
+      </div>
+    ) : (
+      <GridListSwitcher client:load>
+        <ul class="grid grid-cols-1 [&>li]:min-w-0 view-list:[&>li+li]:border-t view-list:[&>li+li]:border-line view-grid:gap-6 view-grid:max-sm:gap-4 view-grid:md:grid-cols-2 view-grid:lg:grid-cols-3">
+          {posts.map((post, index) => (
+            <li><PostCard {post} featured={index === 0} /></li>
+          ))}
+        </ul>
+      </GridListSwitcher>
+    )}
+  </main>
+  <Footer slot="footer" />
+</BaseLayout>

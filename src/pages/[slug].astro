@@ -1,0 +1,24 @@
+---
+import { type CollectionEntry, getCollection, render } from 'astro:content'
+import BlogPage from '@/layouts/Page.astro'
+import { getReadingTime } from '@/lib/reading-time'
+
+export const prerender = true
+
+export async function getStaticPaths() {
+  const pages = await getCollection('page')
+  return pages.map((page) => ({
+    params: { slug: page.id },
+    props: page,
+  }))
+}
+type Props = CollectionEntry<'page'>
+
+const page = Astro.props
+const { Content, headings } = await render(page)
+const minutesRead = getReadingTime(page.body)
+---
+
+<BlogPage slug={page.id} {headings} {minutesRead} {...page.data}>
+  <Content />
+</BlogPage>

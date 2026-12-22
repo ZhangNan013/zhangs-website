@@ -1,0 +1,74 @@
+---
+import IconRssFeed from '~icons/material-symbols/rss-feed'
+import IconGithub from '~icons/simple-icons/github'
+
+const today = new Date()
+const year = today.getFullYear()
+const commitLabel = import.meta.env.PUBLIC_COMMIT_LABEL
+const headingClass = 'mb-3 text-sm font-semibold text-ink'
+const footerLinkClass =
+  'inline-flex min-h-11 items-center text-inherit no-underline hover:text-accent hover:underline hover:underline-offset-5'
+---
+
+<footer
+  class="mt-16 border-t border-line pt-10 pb-6 text-sm/relaxed text-muted max-md:mt-12 max-md:pt-8"
+  transition:name="footer"
+  transition:animate="none"
+>
+  <div class="page-shell">
+    <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)_auto] gap-8 max-md:grid-cols-[minmax(0,1fr)_auto] max-md:gap-6">
+      <nav aria-label="社交链接">
+        <h2 class={headingClass}>找到我</h2>
+        <div class="-ml-2.5 flex max-w-70 flex-wrap gap-1 [&_svg]:size-5.5 [&_svg]:shrink-0">
+          <a
+            class="icon-button"
+            href="https://github.com/ZhangNan013"
+            target="_blank"
+            rel="noreferrer"
+            title="GitHub：ZhangNan013"
+          >
+            <span class="sr-only">在 GitHub 上找到我：ZhangNan013</span>
+            <IconGithub aria-hidden="true" />
+          </a>
+        </div>
+      </nav>
+      <nav class="max-md:col-span-full max-md:row-start-2 [&_p]:wrap-anywhere" aria-label="关于本站">
+        <h2 class={headingClass}>关于本站</h2>
+        <p>&copy; {year} Zhang. 保留所有权利。</p>
+        <p>
+          本站模板参考{' '}
+          <a
+            class={footerLinkClass}
+            href="https://github.com/ShellWen/shellwens-things"
+            target="_blank"
+            rel="noreferrer"
+          >
+            ShellWen/shellwens-things
+          </a>
+          。
+        </p>
+      </nav>
+      <nav aria-label="Feed">
+        <h2 class={headingClass}>Feed</h2>
+        <a class:list={[footerLinkClass, 'gap-2 [&_svg]:size-5.5 [&_svg]:shrink-0']} href="/rss.xml">
+          <IconRssFeed aria-hidden="true" />
+          <span>RSS 订阅</span>
+        </a>
+      </nav>
+    </div>
+    <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-0 border-t border-line pt-4 max-md:flex-col max-md:items-start">
+      <a class={footerLinkClass} href="https://shellwen.com/" target="_blank" rel="noreferrer">
+        友情链接：ShellWen
+      </a>
+      <a
+        class={footerLinkClass}
+        href="https://beian.mps.gov.cn/#/query/webSearch?code=13022302000287"
+        target="_blank"
+        rel="noreferrer"
+      >
+        冀公网安备13022302000287号
+      </a>
+      {commitLabel && <span class="font-mono text-xs wrap-anywhere">rev. {commitLabel}</span>}
+    </div>
+  </div>
+</footer>

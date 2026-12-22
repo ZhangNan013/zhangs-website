@@ -1,0 +1,20 @@
+---
+import type { MarkdownHeading } from 'astro'
+import type { CollectionEntry } from 'astro:content'
+import Content from './Content.astro'
+import { ogPageId } from '@/lib/og/paths'
+import ogImages from 'virtual:og-images'
+
+type Props = CollectionEntry<'page'>['data'] & {
+  slug: string
+  headings: MarkdownHeading[]
+  minutesRead: string
+}
+
+const { slug, title, description, pubDate, updatedDate, headings, minutesRead } = Astro.props
+const image = ogImages[ogPageId(slug)]
+---
+
+<Content {slug} {title} {description} {pubDate} {updatedDate} {headings} {minutesRead} {image}>
+  <slot />
+</Content>

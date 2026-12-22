@@ -1,0 +1,54 @@
+---
+import { type TocProps } from './index'
+import type { HTMLAttributes } from 'astro/types'
+type Props = TocProps & HTMLAttributes<'nav'>
+
+const { headings, class: className, ...restProps } = Astro.props
+---
+
+<nav
+  aria-label="文章目录"
+  {...restProps}
+  class:list={['article-toc mb-10 border-y border-line py-6 text-sm/relaxed max-sm:mb-6 max-sm:py-0', className]}
+>
+  <details class="group">
+    <summary
+      class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-semibold text-ink outline-offset-3 focus-visible:outline-2 focus-visible:outline-accent group-open:mb-3 [&::-webkit-details-marker]:hidden after:me-1 after:size-2 after:shrink-0 after:rotate-45 after:border-r-2 after:border-b-2 after:border-current after:content-[''] group-open:after:rotate-225"
+    >
+      文章目录
+    </summary>
+    <ul class="m-0 list-none p-0">
+      {headings.map((heading) => (
+        <li
+          class="ps-[min(calc(var(--toc-depth)*(--spacing(3.5))),--spacing(14))]"
+          style={`--toc-depth: ${String(heading.depth - 1)}`}
+        >
+          <a
+            class="flex min-h-11 w-fit max-w-full items-center rounded-xs py-2 text-muted wrap-anywhere no-underline underline-offset-4 hover:text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
+            href={`#${heading.slug}`}
+          >
+            {heading.text}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </details>
+</nav>
+
+<script>
+  const desktop = window.matchMedia('(min-width: 640px)')
+
+  function syncToc() {
+    const details = document.querySelector<HTMLDetailsElement>('.article-toc details')
+    if (details) details.open = desktop.matches
+  }
+
+  syncToc()
+  document.addEventListener('astro:page-load', syncToc)
+  desktop.addEventListener('change', syncToc)
+
+  if (import.meta.hot) import.meta.hot.dispose(() => {
+    document.removeEventListener('astro:page-load', syncToc)
+    desktop.removeEventListener('change', syncToc)
+  })
+</script>

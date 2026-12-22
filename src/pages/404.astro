@@ -1,0 +1,16 @@
+---
+import Header from '@/components/Header.astro'
+import Footer from '@/components/Footer.astro'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+
+export const prerender = true
+---
+
+<BaseLayout title="404 · 页面未找到">
+  <Header slot="header" />
+  <main id="main-content" class="page-shell flex flex-1 flex-col items-start justify-center gap-6 py-20 max-sm:py-12" slot="body">
+    <h1 class="max-sm:text-3xl">404</h1>
+    <a class="button button-primary" href="/">回到首页 <span aria-hidden="true">→</span></a>
+  </main>
+  <Footer slot="footer" />
+</BaseLayout>
