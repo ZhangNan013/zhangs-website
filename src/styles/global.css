@@ -9,26 +9,26 @@
 
 @theme static {
   --breakpoint-xs: 22.5rem;
-  --color-canvas: #faf8f5;
+  --color-canvas: #f3f3f3;
   --color-surface: #ffffff;
-  --color-soft: #f1ece7;
-  --color-ink: #3e332e;
-  --color-muted: #736259;
-  --color-line: #e4dad2;
-  --color-control: #937d6e;
-  --color-accent: #865840;
+  --color-soft: #e8e8e8;
+  --color-ink: #3b3b3b;
+  --color-muted: #616161;
+  --color-line: #d4d4d4;
+  --color-control: #7a7a7a;
+  --color-accent: #005a9e;
   --color-on-accent: #ffffff;
-  --color-accent-soft: #f2e6dc;
-  --color-success: #326d5d;
-  --color-success-soft: #e6f3ed;
-  --color-warning: #80601e;
-  --color-warning-soft: #fff3d6;
-  --color-danger: #a54057;
-  --color-danger-soft: #fce9ed;
-  --color-info: #3f668b;
-  --color-info-soft: #e8f1fa;
-  --color-mint: #e7f0e5;
-  --color-peach: #fbe7dc;
+  --color-accent-soft: #d6ebff;
+  --color-success: #16825d;
+  --color-success-soft: #dff3ea;
+  --color-warning: #795e26;
+  --color-warning-soft: #f8f0d7;
+  --color-danger: #c72e0f;
+  --color-danger-soft: #fbe9e7;
+  --color-info: #005fb8;
+  --color-info-soft: #e5f1fb;
+  --color-mint: #dff3ea;
+  --color-peach: #f5e8dc;
   --font-sans: Inter, 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
   --radius-control: 10px;
@@ -51,26 +51,26 @@
   }
 
   :root[data-theme='dark'] {
-    --color-canvas: #241f1d;
-    --color-surface: #302925;
-    --color-soft: #3b322d;
-    --color-ink: #f5eee8;
-    --color-muted: #c4b2a4;
-    --color-line: #51443a;
-    --color-control: #a18a79;
-    --color-accent: #dfb493;
-    --color-on-accent: #302319;
-    --color-accent-soft: #49382d;
-    --color-success: #a6dcc7;
-    --color-success-soft: #253f3a;
-    --color-warning: #edcf8e;
-    --color-warning-soft: #453c27;
-    --color-danger: #f3aec0;
-    --color-danger-soft: #482d3d;
-    --color-info: #adceef;
-    --color-info-soft: #293d55;
-    --color-mint: #303f34;
-    --color-peach: #4a332c;
+    --color-canvas: #1e1e1e;
+    --color-surface: #252526;
+    --color-soft: #2d2d30;
+    --color-ink: #d4d4d4;
+    --color-muted: #a0a0a0;
+    --color-line: #3c3c3c;
+    --color-control: #6e6e6e;
+    --color-accent: #3794ff;
+    --color-on-accent: #1e1e1e;
+    --color-accent-soft: #264f78;
+    --color-success: #4ec9b0;
+    --color-success-soft: #1e3a34;
+    --color-warning: #dcdcaa;
+    --color-warning-soft: #3b3523;
+    --color-danger: #f48771;
+    --color-danger-soft: #442e2b;
+    --color-info: #4fc1ff;
+    --color-info-soft: #233a4a;
+    --color-mint: #1e3a34;
+    --color-peach: #3b2d26;
     color-scheme: dark;
   }
 
