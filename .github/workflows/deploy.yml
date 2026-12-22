@@ -73,6 +73,6 @@ jobs:
             exit 1
           fi
 
-          rsync -az \
+          rsync -rz \
             -e "ssh -p $SSH_PORT -i $HOME/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \
             dist/ "$SSH_USER@$SSH_HOST:$DEPLOY_PATH/"
