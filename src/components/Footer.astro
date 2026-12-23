@@ -34,6 +34,17 @@ const footerLinkClass =
       </nav>
       <nav class="max-md:col-span-full max-md:row-start-2 [&_p]:wrap-anywhere" aria-label="关于本站">
         <h2 class={headingClass}>关于本站</h2>
+        <p>
+          GPG 密钥指纹：
+          <a
+            class:list={[footerLinkClass, 'font-mono text-xs']}
+            href="https://keys.openpgp.org/vks/v1/by-fingerprint/B78B9156D0C6DA06BEA13097995ABDAC499EAA45"
+            target="_blank"
+            rel="noreferrer"
+          >
+            995A BDAC 499E AA45
+          </a>
+        </p>
         <p>&copy; {year} Zhang. 保留所有权利。</p>
         <p>
           本站模板参考{' '}
